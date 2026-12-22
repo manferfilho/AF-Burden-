@@ -1,0 +1,4 @@
+study_id,category_order,category_label,N,deaths,source_locator
+Chew-2022,0,referent (lowest burden category),20490,1716,"Chew 2022, Figure 3A"
+Chew-2022,1,middle burden category,13005,1138,"Chew 2022, Figure 3A"
+Chew-2022,2,highest burden category,6215,669,"Chew 2022, Figure 3A"

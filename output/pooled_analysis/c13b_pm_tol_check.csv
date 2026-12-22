@@ -1,0 +1,21 @@
+"roster_set","model","call","tau2","QE_at_tau2","target_k_minus_p","beta_last","se_last","p_last","test"
+"old","tier moderator","default control",6.66229523638312e-05,2.1343226374654,3,0.0386961967264651,0.0148962172649938,0.0805343911788619,"knha"
+"old","tier moderator","control = list(tol = 1e-14)",4.12131351593992e-05,2.99999999996312,3,0.0389505224901621,0.0167329595425934,0.102355491441769,"knha"
+"old","tier moderator","control = list(threshold = 1e-14, maxiter = 1e5) [the strict-threshold call]",6.66229523638312e-05,2.1343226374654,3,0.0386961967264651,0.0148962172649938,0.0805343911788619,"knha"
+"old","tier moderator","stats::uniroot(Q_E - (k - p), c(0, 100), tol = 1.221e-04) [outside metafor]",6.66229523638484e-05,2.13432263746498,3,NA,NA,NA,NA
+"old","tier moderator","stats::uniroot(Q_E - (k - p), c(0, 100), tol = 1.000e-14) [outside metafor]",4.12131351594002e-05,2.99999999996307,3,NA,NA,NA,NA
+"old","intercept only","default control",0.000208721887062129,3.81233212264319,4,0.0115852571773616,0.00680398778581362,0.163832754491795,"knha"
+"old","intercept only","control = list(tol = 1e-14)",0.000193038165113025,4,4,0.0114269853549409,0.00672826707945848,0.164672114523523,"knha"
+"old","intercept only","control = list(threshold = 1e-14, maxiter = 1e5)",0.000208721887062129,3.81233212264319,4,0.0115852571773616,0.00680398778581362,0.163832754491795,"knha"
+"old","intercept only","stats::uniroot(Q_E - (k - p), c(0, 100), tol = 1.221e-04) [outside metafor]",0.000208721887062129,3.81233212264319,4,NA,NA,NA,NA
+"old","intercept only","stats::uniroot(Q_E - (k - p), c(0, 100), tol = 1.000e-14) [outside metafor]",0.000193038165113025,4,4,NA,NA,NA,NA
+"new","tier moderator","default control",0.000112393006653342,2.65434405012795,5,0.0250637479777755,0.00847662999786591,0.0316354485365669,"knha"
+"new","tier moderator","control = list(tol = 1e-14)",3.75472369363398e-05,4.99999999997863,5,0.0235003963439811,0.00867685310114228,0.0423569532617047,"knha"
+"new","tier moderator","control = list(threshold = 1e-14, maxiter = 1e5) [the strict-threshold call]",0.000112393006653342,2.65434405012795,5,0.0250637479777755,0.00847662999786591,0.0316354485365669,"knha"
+"new","tier moderator","stats::uniroot(Q_E - (k - p), c(0, 100), tol = 1.221e-04) [outside metafor]",0.000112393006653346,2.65434405012789,5,NA,NA,NA,NA
+"new","tier moderator","stats::uniroot(Q_E - (k - p), c(0, 100), tol = 1.000e-14) [outside metafor]",3.75472369363398e-05,4.99999999997863,5,NA,NA,NA,NA
+"new","intercept only","default control",0.000144776614125511,6.29920327383613,6,0.0112118320755885,0.00524261408013356,0.0762981800544453,"knha"
+"new","intercept only","control = list(tol = 1e-14)",0.00015687467759387,5.99999999999996,6,0.0113267414962058,0.00529292560864104,0.0761527430282966,"knha"
+"new","intercept only","control = list(threshold = 1e-14, maxiter = 1e5)",0.000144776614125511,6.29920327383613,6,0.0112118320755885,0.00524261408013356,0.0762981800544453,"knha"
+"new","intercept only","stats::uniroot(Q_E - (k - p), c(0, 100), tol = 1.221e-04) [outside metafor]",0.000144776614125511,6.29920327383612,6,NA,NA,NA,NA
+"new","intercept only","stats::uniroot(Q_E - (k - p), c(0, 100), tol = 1.000e-14) [outside metafor]",0.00015687467759387,5.99999999999996,6,NA,NA,NA,NA

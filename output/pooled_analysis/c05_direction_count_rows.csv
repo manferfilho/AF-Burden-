@@ -1,0 +1,29 @@
+"roster_set","set","study","top_HR","direction_positive"
+"old","with Kaplan","Kaplan-2019",1.7654,TRUE
+"old","with Kaplan","Go-Kaiser-2018",3.12999999999999,TRUE
+"old","with Kaplan","Van-Gelder-2017",5.36999999999998,TRUE
+"old","with Kaplan","Rosman-2026",1.4,TRUE
+"old","with Kaplan","Boriani-2014",0.969536542689219,FALSE
+"old","with Kaplan","ARTESIA-2024",1.02,TRUE
+"old","with Peigh-JACC EP","Go-Kaiser-2018",3.12999999999999,TRUE
+"old","with Peigh-JACC EP","Van-Gelder-2017",5.36999999999998,TRUE
+"old","with Peigh-JACC EP","Rosman-2026",1.4,TRUE
+"old","with Peigh-JACC EP","Boriani-2014",0.969536542689219,FALSE
+"old","with Peigh-JACC EP","ARTESIA-2024",1.02,TRUE
+"old","with Peigh-JACC EP","Peigh-JACCEP-2024",1.81,TRUE
+"new","with Kaplan","Kaplan-2019",1.7654,TRUE
+"new","with Kaplan","Go-Kaiser-2018",3.12999999999999,TRUE
+"new","with Kaplan","Van-Gelder-2017",5.36999999999998,TRUE
+"new","with Kaplan","Rosman-2026",1.4,TRUE
+"new","with Kaplan","Boriani-2014",0.969536542689219,FALSE
+"new","with Kaplan","ARTESIA-2024",1.02,TRUE
+"new","with Kaplan","Luo-2025",2.91,TRUE
+"new","with Kaplan","Al-Gibbawi-2021",0.862745098039216,FALSE
+"new","with Peigh-JACC EP","Go-Kaiser-2018",3.12999999999999,TRUE
+"new","with Peigh-JACC EP","Van-Gelder-2017",5.36999999999998,TRUE
+"new","with Peigh-JACC EP","Rosman-2026",1.4,TRUE
+"new","with Peigh-JACC EP","Boriani-2014",0.969536542689219,FALSE
+"new","with Peigh-JACC EP","ARTESIA-2024",1.02,TRUE
+"new","with Peigh-JACC EP","Luo-2025",2.91,TRUE
+"new","with Peigh-JACC EP","Al-Gibbawi-2021",0.862745098039216,FALSE
+"new","with Peigh-JACC EP","Peigh-JACCEP-2024",1.81,TRUE

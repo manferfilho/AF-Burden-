@@ -1,0 +1,123 @@
+Pooled-analysis batch c11 -- run at 2026-12-22 02:19:45 -03 -- R R version 4.5.2 (2025-10-31 ucrt)
+script  c11_goodness_of_fit.R                        md5 48460fd40931713b7201df361604656c
+script  c_common.R                                   md5 caa72de26e5b288ee8b1b062e6d4d288
+script  c_pins.R                                     md5 d2c11a0c44e10328dc5a24ce1d408669
+helper  b_common.R                                   md5 8d72d0d278308195d60c612452a72e29 (pinned)
+input   data/added_cohorts.csv                       md5 0a006f94b2c2d1900d3bccc0cbdf070c (gate OK)
+input   data/stroke_original_cohorts.xlsx            md5 126581a35153cd12ab1b433fa0277e86 (gate OK)
+input   data/mortality_original_cohorts.xlsx         md5 34835067d40d794de76c51627dc56f81 (gate OK)
+input   code/pooled_analysis/stage1_router.R         md5 1b12e3c458925191381421dfda53d2d3 (gate OK)
+input   code/pooled_analysis/reml_tau2_max.R         md5 b72971caa7b040e2c91642982541d1a6 (gate OK)
+Label: every analysis in this batch is POST HOC unless its header says otherwise; it is reported whatever it shows.
+Rosters: OLD = the original cohorts (A k=5, B k=6, M k=3; used as controls); NEW = A+ k=7, B+ k=8, M+ k=4 (Luo-2025 both outcomes, Al-Gibbawi-2021 stroke only).
+
+gate A (old roster, k = 5): PM/HKSJ 1.076 0.954 1.213 vs printed 1.076 0.954 1.213 -> PASS
+gate B (old roster, k = 6): PM/HKSJ 1.060 0.960 1.170 vs printed 1.060 0.960 1.170 -> PASS
+gate M (old roster, k = 3): PM/HKSJ 1.055 0.969 1.148 vs printed 1.055 0.969 1.148 -> PASS
+Rosman 2026: the assigned percentages stored in the data file (5/25/60/92) are replaced in memory by the band midpoints 15/45/75/95 (decision of 13 December 2026); the gate above ran on the stored values.
+
+[old roster] rows 20 of 20 expected (9 contributors x 2 routes + Peigh floor x 2); COMPLETE = TRUE
+[new roster] rows 26 of 26 expected (12 contributors x 2 routes + Peigh floor x 2); COMPLETE = TRUE
+[wrote] c11_goodness_of_fit.csv
+Within-study goodness of fit of the linear model (Orsini 2006 eq. 8); complete table or nothing (CH-16):
+   roster_set           study             x_coordinates            route                peigh_variant
+1         old     Kaplan-2019                  assigned   reported route                             
+2         old     Kaplan-2019                  assigned all-independence                             
+3         old  Go-Kaiser-2018 measured (source medians)   reported route                             
+4         old  Go-Kaiser-2018 measured (source medians) all-independence                             
+5         old Van-Gelder-2017                  assigned   reported route                             
+6         old Van-Gelder-2017                  assigned all-independence                             
+7         old     Rosman-2026                  assigned   reported route                             
+8         old     Rosman-2026                  assigned all-independence                             
+9         old    Boriani-2014                  assigned   reported route                             
+10        old    Boriani-2014                  assigned all-independence                             
+11        old    ARTESIA-2024                  assigned   reported route                             
+12        old    ARTESIA-2024                  assigned all-independence                             
+13        old       Chew-2022                  assigned   reported route                             
+14        old       Chew-2022                  assigned all-independence                             
+15        old Peigh-Circ-2024                  assigned   reported route                  as reported
+16        old Peigh-Circ-2024                  assigned   reported route SE floored at sqrt(1/deaths)
+17        old Peigh-Circ-2024                  assigned all-independence                  as reported
+18        old Peigh-Circ-2024                  assigned all-independence SE floored at sqrt(1/deaths)
+19        old  CASTLE-AF-2021                  assigned   reported route                             
+20        old  CASTLE-AF-2021                  assigned all-independence                             
+21        new     Kaplan-2019                  assigned   reported route                             
+22        new     Kaplan-2019                  assigned all-independence                             
+23        new  Go-Kaiser-2018 measured (source medians)   reported route                             
+24        new  Go-Kaiser-2018 measured (source medians) all-independence                             
+25        new Van-Gelder-2017                  assigned   reported route                             
+26        new Van-Gelder-2017                  assigned all-independence                             
+27        new     Rosman-2026                  assigned   reported route                             
+28        new     Rosman-2026                  assigned all-independence                             
+29        new    Boriani-2014                  assigned   reported route                             
+30        new    Boriani-2014                  assigned all-independence                             
+31        new    ARTESIA-2024                  assigned   reported route                             
+32        new    ARTESIA-2024                  assigned all-independence                             
+33        new        Luo-2025  assigned (group medians)   reported route                             
+34        new        Luo-2025  assigned (group medians) all-independence                             
+35        new Al-Gibbawi-2021 assigned (band midpoints)   reported route                             
+36        new Al-Gibbawi-2021 assigned (band midpoints) all-independence                             
+37        new       Chew-2022                  assigned   reported route                             
+38        new       Chew-2022                  assigned all-independence                             
+39        new Peigh-Circ-2024                  assigned   reported route                  as reported
+40        new Peigh-Circ-2024                  assigned   reported route SE floored at sqrt(1/deaths)
+41        new Peigh-Circ-2024                  assigned all-independence                  as reported
+42        new Peigh-Circ-2024                  assigned all-independence SE floored at sqrt(1/deaths)
+43        new  CASTLE-AF-2021                  assigned   reported route                             
+44        new  CASTLE-AF-2021                  assigned all-independence                             
+45        new        Luo-2025  assigned (group medians)   reported route                             
+46        new        Luo-2025  assigned (group medians) all-independence                             
+   m_nonref      slope        se     chi2 df         p                       status
+1         2  0.0064232 0.0014484  3.28217  1 7.004e-02                     testable
+2         2  0.0064232 0.0014484  3.28217  1 7.004e-02                     testable
+3         1  0.0456048 0.0150443       NA NA        NA untestable (single contrast)
+4         1  0.0456048 0.0150443       NA NA        NA untestable (single contrast)
+5         3  0.0170840 0.0051876  1.35144  2 5.088e-01                     testable
+6         3  0.0188966 0.0052927  1.38025  2 5.015e-01                     testable
+7         3  0.0043303 0.0012023  0.00339  2 9.983e-01                     testable
+8         3  0.0043303 0.0012023  0.00339  2 9.983e-01                     testable
+9         5  0.0004917 0.0034578  3.34984  4 5.011e-01                     testable
+10        5  0.0006119 0.0032277  3.03092  4 5.527e-01                     testable
+11        2 -0.0042909 0.0089706  1.46409  1 2.263e-01                     testable
+12        2  0.0018634 0.0098625  1.32752  1 2.492e-01                     testable
+13        2  0.0073687 0.0009162 11.59968  1 6.596e-04                     testable
+14        2  0.0073687 0.0009162 11.59968  1 6.596e-04                     testable
+15        3  0.0022923 0.0002590 25.40036  2 3.051e-06                     testable
+16        3  0.0027657 0.0006714 14.31132  2 7.804e-04                     testable
+17        3  0.0022923 0.0002590 25.40036  2 3.051e-06                     testable
+18        3  0.0027657 0.0006714 14.31132  2 7.804e-04                     testable
+19        1  0.0046222 0.0061205       NA NA        NA untestable (single contrast)
+20        1  0.0046222 0.0061205       NA NA        NA untestable (single contrast)
+21        2  0.0064232 0.0014484  3.28217  1 7.004e-02                     testable
+22        2  0.0064232 0.0014484  3.28217  1 7.004e-02                     testable
+23        1  0.0456048 0.0150443       NA NA        NA untestable (single contrast)
+24        1  0.0456048 0.0150443       NA NA        NA untestable (single contrast)
+25        3  0.0170840 0.0051876  1.35144  2 5.088e-01                     testable
+26        3  0.0188966 0.0052927  1.38025  2 5.015e-01                     testable
+27        3  0.0043303 0.0012023  0.00339  2 9.983e-01                     testable
+28        3  0.0043303 0.0012023  0.00339  2 9.983e-01                     testable
+29        5  0.0004917 0.0034578  3.34984  4 5.011e-01                     testable
+30        5  0.0006119 0.0032277  3.03092  4 5.527e-01                     testable
+31        2 -0.0042909 0.0089706  1.46409  1 2.263e-01                     testable
+32        2  0.0018634 0.0098625  1.32752  1 2.492e-01                     testable
+33        1  0.0241118 0.0069548       NA NA        NA untestable (single contrast)
+34        1  0.0241118 0.0069548       NA NA        NA untestable (single contrast)
+35        2 -0.0028777 0.0090797  0.79378  1 3.730e-01                     testable
+36        2 -0.0013738 0.0089484  0.74208  1 3.890e-01                     testable
+37        2  0.0073687 0.0009162 11.59968  1 6.596e-04                     testable
+38        2  0.0073687 0.0009162 11.59968  1 6.596e-04                     testable
+39        3  0.0022923 0.0002590 25.40036  2 3.051e-06                     testable
+40        3  0.0027657 0.0006714 14.31132  2 7.804e-04                     testable
+41        3  0.0022923 0.0002590 25.40036  2 3.051e-06                     testable
+42        3  0.0027657 0.0006714 14.31132  2 7.804e-04                     testable
+43        1  0.0046222 0.0061205       NA NA        NA untestable (single contrast)
+44        1  0.0046222 0.0061205       NA NA        NA untestable (single contrast)
+45        1  0.0015273 0.0031213       NA NA        NA untestable (single contrast)
+46        1  0.0015273 0.0031213       NA NA        NA untestable (single contrast)
+[control] c11 goodness of fit                  vs b11_goodness_of_fit.csv            SKIPPED  (archived file not found)
+
+Fixed reading: the Results sentence must name adequate and poor fits alike; the Peigh value is approximate because the printed standard errors are narrower than the death counts allow. Al-Gibbawi's covariance rests on derived counts.
+[wrote] c11_controls.csv
+
+Controls of c11: 0 PASS, 0 DIFF, 1 SKIPPED (controls report; they do not stop the run)
+[wrote] c11_sessionInfo.txt

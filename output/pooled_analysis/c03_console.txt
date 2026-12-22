@@ -1,0 +1,146 @@
+Pooled-analysis batch c03 -- run at 2026-12-22 02:16:59 -03 -- R R version 4.5.2 (2025-10-31 ucrt)
+script  c03_heterogeneity_table.R                    md5 7631daf56d136d59005dc41e492e467b
+script  c_common.R                                   md5 caa72de26e5b288ee8b1b062e6d4d288
+script  c_pins.R                                     md5 d2c11a0c44e10328dc5a24ce1d408669
+helper  b_common.R                                   md5 8d72d0d278308195d60c612452a72e29 (pinned)
+input   data/added_cohorts.csv                       md5 0a006f94b2c2d1900d3bccc0cbdf070c (gate OK)
+input   data/stroke_original_cohorts.xlsx            md5 126581a35153cd12ab1b433fa0277e86 (gate OK)
+input   data/mortality_original_cohorts.xlsx         md5 34835067d40d794de76c51627dc56f81 (gate OK)
+input   code/pooled_analysis/stage1_router.R         md5 1b12e3c458925191381421dfda53d2d3 (gate OK)
+input   code/pooled_analysis/reml_tau2_max.R         md5 b72971caa7b040e2c91642982541d1a6 (gate OK)
+Label: every analysis in this batch is POST HOC unless its header says otherwise; it is reported whatever it shows.
+Rosters: OLD = the original cohorts (A k=5, B k=6, M k=3; used as controls); NEW = A+ k=7, B+ k=8, M+ k=4 (Luo-2025 both outcomes, Al-Gibbawi-2021 stroke only).
+
+gate A (old roster, k = 5): PM/HKSJ 1.076 0.954 1.213 vs printed 1.076 0.954 1.213 -> PASS
+gate B (old roster, k = 6): PM/HKSJ 1.060 0.960 1.170 vs printed 1.060 0.960 1.170 -> PASS
+gate M (old roster, k = 3): PM/HKSJ 1.055 0.969 1.148 vs printed 1.055 0.969 1.148 -> PASS
+Rosman 2026: the assigned percentages stored in the data file (5/25/60/92) are replaced in memory by the band midpoints 15/45/75/95 (decision of 13 December 2026); the gate above ran on the stored values.
+
+[wrote] c03_heterogeneity_per10pp.csv
+Heterogeneity table, per 10 pp, old and new rosters:
+  roster_set pool k HR_per_10pp   HK_lo  HK_hi       tau2      tau tau2_QP_lo tau2_QP_hi I2_at_tau2
+1        old    A 5      1.1159 0.92906 1.3403 0.01847714 0.135931 0.00120398  0.2601817     97.164
+2        old    B 6      1.0908 0.93777 1.2688 0.01686942 0.129882 0.00097405  0.1803784     96.243
+3        old    M 3      1.0479 0.97274 1.1288 0.00059894 0.024473 0.00012940  0.0254513     87.107
+4        new   A+ 7      1.1152 0.97911 1.2702 0.01584040 0.125859 0.00224510  0.1248513     95.412
+5        new   B+ 8      1.0971 0.97563 1.2336 0.01532058 0.123776 0.00217209  0.1037236     94.629
+6        new   M+ 4      1.0428 0.99557 1.0923 0.00048472 0.022016 0.00010226  0.0092496     79.804
+  I2_QP_lo I2_QP_hi q_HK PI_t_km2_lo PI_t_km2_hi PI_t_km1_lo PI_t_km1_hi
+1   69.062   99.793    1     0.68988      1.8049     0.73353      1.6975
+2   59.660   99.636    1     0.73422      1.6205     0.75609      1.5736
+3   59.342   99.653    1     0.71607      1.5334     0.92111      1.1920
+4   74.666   99.394    1     0.78491      1.5845     0.79828      1.5580
+5   71.410   99.169    1     0.79163      1.5203     0.80037      1.5037
+6   45.463   98.691    1     0.93084      1.1682     0.95878      1.1342
+                                              footnote
+1                                                     
+2                                                     
+3 t with 1 df; reported as registered, not interpreted
+4                                                     
+5                                                     
+6                                                     
+[control] c03 heterogeneity                    vs b03_heterogeneity_per10pp.csv      SKIPPED  (archived file not found)
+[wrote] c03_metafor_crosscheck.txt
+
+ == pool A (old roster, k = 5) ==
+PM root tau2 (direct) = 0.0184771 ; metafor rma(method='PM') default control tau2 = 0.0184796 ; control = list(tol = 1e-14) tau2 = 0.0184771
+predict() at the fixed PM root, test = 'knha' (t on k - 1):
+
+    pred   ci.lb   ci.ub   pi.lb   pi.ub 
+ 1.11589 0.92906 1.34028 0.73353 1.69754 
+
+confint() on rma(method = 'PM') - Q-profile CI for tau2 (compare with tau2_QP_lo/hi):
+
+       estimate   ci.lb    ci.ub 
+tau^2    0.0185  0.0012   0.2602 
+tau      0.1359  0.0344   0.5101 
+I^2(%)  97.1641 68.7151  99.7931 
+H^2     35.2618  3.1964 483.3930 
+
+
+== pool B (old roster, k = 6) ==
+PM root tau2 (direct) = 0.0168694 ; metafor rma(method='PM') default control tau2 = 0.0168701 ; control = list(tol = 1e-14) tau2 = 0.0168694
+predict() at the fixed PM root, test = 'knha' (t on k - 1):
+
+    pred   ci.lb   ci.ub   pi.lb   pi.ub 
+ 1.09078 0.93777 1.26876 0.75609 1.57363 
+
+confint() on rma(method = 'PM') - Q-profile CI for tau2 (compare with tau2_QP_lo/hi):
+
+       estimate   ci.lb    ci.ub 
+tau^2    0.0169  0.0009   0.1804 
+tau      0.1299  0.0308   0.4247 
+I^2(%)  96.2427 58.9992  99.6362 
+H^2     26.6147  2.4390 274.8815 
+
+
+== pool M (old roster, k = 3) ==
+PM root tau2 (direct) = 0.000598945 ; metafor rma(method='PM') default control tau2 = 0.000621386 ; control = list(tol = 1e-14) tau2 = 0.000598945
+predict() at the fixed PM root, test = 'knha' (t on k - 1):
+
+    pred   ci.lb   ci.ub   pi.lb   pi.ub 
+ 1.04785 0.97274 1.12877 0.92111 1.19204 
+
+confint() on rma(method = 'PM') - Q-profile CI for tau2 (compare with tau2_QP_lo/hi):
+
+       estimate   ci.lb    ci.ub 
+tau^2    0.0006  0.0001   0.0254 
+tau      0.0249  0.0119   0.1595 
+I^2(%)  87.5141 61.4655  99.6526 
+H^2      8.0090  2.5951 287.8659 
+
+
+== pool A+ (new roster, k = 7) ==
+PM root tau2 (direct) = 0.0158404 ; metafor rma(method='PM') default control tau2 = 0.0158489 ; control = list(tol = 1e-14) tau2 = 0.0158404
+predict() at the fixed PM root, test = 'knha' (t on k - 1):
+
+    pred   ci.lb   ci.ub   pi.lb   pi.ub 
+ 1.11522 0.97911 1.27025 0.79828 1.55798 
+
+confint() on rma(method = 'PM') - Q-profile CI for tau2 (compare with tau2_QP_lo/hi):
+
+       estimate   ci.lb    ci.ub 
+tau^2    0.0158  0.0022   0.1249 
+tau      0.1259  0.0472   0.3533 
+I^2(%)  95.4140 74.5204  99.3936 
+H^2     21.8053  3.9247 164.8975 
+
+
+== pool B+ (new roster, k = 8) ==
+PM root tau2 (direct) = 0.0153206 ; metafor rma(method='PM') default control tau2 = 0.0153264 ; control = list(tol = 1e-14) tau2 = 0.0153206
+predict() at the fixed PM root, test = 'knha' (t on k - 1):
+
+    pred   ci.lb   ci.ub   pi.lb   pi.ub 
+ 1.09706 0.97563 1.23361 0.80037 1.50374 
+
+confint() on rma(method = 'PM') - Q-profile CI for tau2 (compare with tau2_QP_lo/hi):
+
+       estimate   ci.lb    ci.ub 
+tau^2    0.0153  0.0022   0.1037 
+tau      0.1238  0.0464   0.3221 
+I^2(%)  94.6307 71.2687  99.1685 
+H^2     18.6243  3.4805 120.2665 
+
+
+== pool M+ (new roster, k = 4) ==
+PM root tau2 (direct) = 0.000484723 ; metafor rma(method='PM') default control tau2 = 0.000473942 ; control = list(tol = 1e-14) tau2 = 0.000484723
+predict() at the fixed PM root, test = 'knha' (t on k - 1):
+
+    pred   ci.lb   ci.ub   pi.lb   pi.ub 
+ 1.04280 0.99557 1.09227 0.95878 1.13419 
+
+confint() on rma(method = 'PM') - Q-profile CI for tau2 (compare with tau2_QP_lo/hi):
+
+       estimate   ci.lb   ci.ub 
+tau^2    0.0005  0.0001  0.0092 
+tau      0.0218  0.0113  0.0962 
+I^2(%)  79.4394 51.1666 98.6910 
+H^2      4.8637  2.0478 76.3937 
+
+ 
+
+Fixed reading: prediction intervals are reported per 10 pp only, never beside an anchor CI; the k = 3 interval is on one degree of freedom and is reported as registered, not interpreted. Between-study variance is poorly estimated at these k.
+[wrote] c03_controls.csv
+
+Controls of c03: 0 PASS, 0 DIFF, 1 SKIPPED (controls report; they do not stop the run)
+[wrote] c03_sessionInfo.txt

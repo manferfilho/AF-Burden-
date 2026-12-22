@@ -1,0 +1,419 @@
+Pooled-analysis batch c07 -- run at 2026-12-22 02:17:07 -03 -- R R version 4.5.2 (2025-10-31 ucrt)
+script  c07_count_based_covariance.R                 md5 d55461f7b47eb11181b7450ece7a61b7
+script  c_common.R                                   md5 caa72de26e5b288ee8b1b062e6d4d288
+script  c_pins.R                                     md5 d2c11a0c44e10328dc5a24ce1d408669
+helper  b_common.R                                   md5 8d72d0d278308195d60c612452a72e29 (pinned)
+input   data/added_cohorts.csv                       md5 0a006f94b2c2d1900d3bccc0cbdf070c (gate OK)
+input   data/stroke_original_cohorts.xlsx            md5 126581a35153cd12ab1b433fa0277e86 (gate OK)
+input   data/mortality_original_cohorts.xlsx         md5 34835067d40d794de76c51627dc56f81 (gate OK)
+input   code/pooled_analysis/stage1_router.R         md5 1b12e3c458925191381421dfda53d2d3 (gate OK)
+input   code/pooled_analysis/reml_tau2_max.R         md5 b72971caa7b040e2c91642982541d1a6 (gate OK)
+Label: every analysis in this batch is POST HOC unless its header says otherwise; it is reported whatever it shows.
+Rosters: OLD = the original cohorts (A k=5, B k=6, M k=3; used as controls); NEW = A+ k=7, B+ k=8, M+ k=4 (Luo-2025 both outcomes, Al-Gibbawi-2021 stroke only).
+
+gate A (old roster, k = 5): PM/HKSJ 1.076 0.954 1.213 vs printed 1.076 0.954 1.213 -> PASS
+gate B (old roster, k = 6): PM/HKSJ 1.060 0.960 1.170 vs printed 1.060 0.960 1.170 -> PASS
+gate M (old roster, k = 3): PM/HKSJ 1.055 0.969 1.148 vs printed 1.055 0.969 1.148 -> PASS
+Rosman 2026: the assigned percentages stored in the data file (5/25/60/92) are replaced in memory by the band midpoints 15/45/75/95 (decision of 13 December 2026); the gate above ran on the stored values.
+
+input   data/chew_2022_death_counts.csv md5 f3671e503c9df386f2a7fcfec88c58a7 (gate OK)
+Chew counts (referent first): N = 20490/13005/6215  deaths = 1716/1138/669 
+
+[wrote] c07_stage1_by_covariance.csv
+[wrote] c07_pools_by_covariance.csv
+[wrote] c07_correlations.txt
+Stage-1 slopes by covariance route:
+   roster_set pool
+1         old    A
+2         old    A
+3         old    A
+4         old    A
+5         old    A
+6         old    A
+7         old    A
+8         old    A
+9         old    A
+10        old    A
+11        old    A
+12        old    A
+13        old    A
+14        old    A
+15        old    A
+16        old    B
+17        old    B
+18        old    B
+19        old    B
+20        old    B
+21        old    B
+22        old    B
+23        old    B
+24        old    B
+25        old    B
+26        old    B
+27        old    B
+28        old    B
+29        old    B
+30        old    B
+31        old    B
+32        old    B
+33        old    B
+34        old    M
+35        old    M
+36        old    M
+37        old    M
+38        old    M
+39        old    M
+40        old    M
+41        old    M
+42        old    M
+43        new   A+
+44        new   A+
+45        new   A+
+46        new   A+
+47        new   A+
+48        new   A+
+49        new   A+
+50        new   A+
+51        new   A+
+52        new   A+
+53        new   A+
+54        new   A+
+55        new   A+
+56        new   A+
+57        new   A+
+58        new   A+
+59        new   A+
+60        new   A+
+61        new   A+
+62        new   A+
+63        new   A+
+64        new   B+
+65        new   B+
+66        new   B+
+67        new   B+
+68        new   B+
+69        new   B+
+70        new   B+
+71        new   B+
+72        new   B+
+73        new   B+
+74        new   B+
+75        new   B+
+76        new   B+
+77        new   B+
+78        new   B+
+79        new   B+
+80        new   B+
+81        new   B+
+82        new   B+
+83        new   B+
+84        new   B+
+85        new   B+
+86        new   B+
+87        new   B+
+88        new   M+
+89        new   M+
+90        new   M+
+91        new   M+
+92        new   M+
+93        new   M+
+94        new   M+
+95        new   M+
+96        new   M+
+97        new   M+
+98        new   M+
+99        new   M+
+                                                                                  analysis
+1                                                stroke Pool A, reported (declared routes)
+2                                                stroke Pool A, reported (declared routes)
+3                                                stroke Pool A, reported (declared routes)
+4                                                stroke Pool A, reported (declared routes)
+5                                                stroke Pool A, reported (declared routes)
+6   stroke Pool A, GL fitted cells + Kaplan person-time (registered method, executed late)
+7   stroke Pool A, GL fitted cells + Kaplan person-time (registered method, executed late)
+8   stroke Pool A, GL fitted cells + Kaplan person-time (registered method, executed late)
+9   stroke Pool A, GL fitted cells + Kaplan person-time (registered method, executed late)
+10  stroke Pool A, GL fitted cells + Kaplan person-time (registered method, executed late)
+11                  stroke Pool A, all-independence (printed SENS-08: 1.079 (0.955-1.220))
+12                  stroke Pool A, all-independence (printed SENS-08: 1.079 (0.955-1.220))
+13                  stroke Pool A, all-independence (printed SENS-08: 1.079 (0.955-1.220))
+14                  stroke Pool A, all-independence (printed SENS-08: 1.079 (0.955-1.220))
+15                  stroke Pool A, all-independence (printed SENS-08: 1.079 (0.955-1.220))
+16                                               stroke Pool B, reported (declared routes)
+17                                               stroke Pool B, reported (declared routes)
+18                                               stroke Pool B, reported (declared routes)
+19                                               stroke Pool B, reported (declared routes)
+20                                               stroke Pool B, reported (declared routes)
+21                                               stroke Pool B, reported (declared routes)
+22  stroke Pool B, GL fitted cells + Kaplan person-time (registered method, executed late)
+23  stroke Pool B, GL fitted cells + Kaplan person-time (registered method, executed late)
+24  stroke Pool B, GL fitted cells + Kaplan person-time (registered method, executed late)
+25  stroke Pool B, GL fitted cells + Kaplan person-time (registered method, executed late)
+26  stroke Pool B, GL fitted cells + Kaplan person-time (registered method, executed late)
+27  stroke Pool B, GL fitted cells + Kaplan person-time (registered method, executed late)
+28                  stroke Pool B, all-independence (printed SENS-08: 1.067 (0.972-1.171))
+29                  stroke Pool B, all-independence (printed SENS-08: 1.067 (0.972-1.171))
+30                  stroke Pool B, all-independence (printed SENS-08: 1.067 (0.972-1.171))
+31                  stroke Pool B, all-independence (printed SENS-08: 1.067 (0.972-1.171))
+32                  stroke Pool B, all-independence (printed SENS-08: 1.067 (0.972-1.171))
+33                  stroke Pool B, all-independence (printed SENS-08: 1.067 (0.972-1.171))
+34                                                   mortality, reported (declared routes)
+35                                                   mortality, reported (declared routes)
+36                                                   mortality, reported (declared routes)
+37                           mortality, GL fitted cells (registered method, executed late)
+38                           mortality, GL fitted cells (registered method, executed late)
+39                           mortality, GL fitted cells (registered method, executed late)
+40                                                             mortality, all-independence
+41                                                             mortality, all-independence
+42                                                             mortality, all-independence
+43                                              stroke Pool A+, reported (declared routes)
+44                                              stroke Pool A+, reported (declared routes)
+45                                              stroke Pool A+, reported (declared routes)
+46                                              stroke Pool A+, reported (declared routes)
+47                                              stroke Pool A+, reported (declared routes)
+48                                              stroke Pool A+, reported (declared routes)
+49                                              stroke Pool A+, reported (declared routes)
+50 stroke Pool A+, GL fitted cells + Kaplan person-time (registered method, executed late)
+51 stroke Pool A+, GL fitted cells + Kaplan person-time (registered method, executed late)
+52 stroke Pool A+, GL fitted cells + Kaplan person-time (registered method, executed late)
+53 stroke Pool A+, GL fitted cells + Kaplan person-time (registered method, executed late)
+54 stroke Pool A+, GL fitted cells + Kaplan person-time (registered method, executed late)
+55 stroke Pool A+, GL fitted cells + Kaplan person-time (registered method, executed late)
+56 stroke Pool A+, GL fitted cells + Kaplan person-time (registered method, executed late)
+57                                                        stroke Pool A+, all-independence
+58                                                        stroke Pool A+, all-independence
+59                                                        stroke Pool A+, all-independence
+60                                                        stroke Pool A+, all-independence
+61                                                        stroke Pool A+, all-independence
+62                                                        stroke Pool A+, all-independence
+63                                                        stroke Pool A+, all-independence
+64                                              stroke Pool B+, reported (declared routes)
+65                                              stroke Pool B+, reported (declared routes)
+66                                              stroke Pool B+, reported (declared routes)
+67                                              stroke Pool B+, reported (declared routes)
+68                                              stroke Pool B+, reported (declared routes)
+69                                              stroke Pool B+, reported (declared routes)
+70                                              stroke Pool B+, reported (declared routes)
+71                                              stroke Pool B+, reported (declared routes)
+72 stroke Pool B+, GL fitted cells + Kaplan person-time (registered method, executed late)
+73 stroke Pool B+, GL fitted cells + Kaplan person-time (registered method, executed late)
+74 stroke Pool B+, GL fitted cells + Kaplan person-time (registered method, executed late)
+75 stroke Pool B+, GL fitted cells + Kaplan person-time (registered method, executed late)
+76 stroke Pool B+, GL fitted cells + Kaplan person-time (registered method, executed late)
+77 stroke Pool B+, GL fitted cells + Kaplan person-time (registered method, executed late)
+78 stroke Pool B+, GL fitted cells + Kaplan person-time (registered method, executed late)
+79 stroke Pool B+, GL fitted cells + Kaplan person-time (registered method, executed late)
+80                                                        stroke Pool B+, all-independence
+81                                                        stroke Pool B+, all-independence
+82                                                        stroke Pool B+, all-independence
+83                                                        stroke Pool B+, all-independence
+84                                                        stroke Pool B+, all-independence
+85                                                        stroke Pool B+, all-independence
+86                                                        stroke Pool B+, all-independence
+87                                                        stroke Pool B+, all-independence
+88                                                   mortality, reported (declared routes)
+89                                                   mortality, reported (declared routes)
+90                                                   mortality, reported (declared routes)
+91                                                   mortality, reported (declared routes)
+92                           mortality, GL fitted cells (registered method, executed late)
+93                           mortality, GL fitted cells (registered method, executed late)
+94                           mortality, GL fitted cells (registered method, executed late)
+95                           mortality, GL fitted cells (registered method, executed late)
+96                                                             mortality, all-independence
+97                                                             mortality, all-independence
+98                                                             mortality, all-independence
+99                                                             mortality, all-independence
+             study           b         se                                               spec
+1      Kaplan-2019  0.00642319 0.00144844                                   declared route 0
+2   Go-Kaiser-2018  0.04560484 0.01504435                                   declared route 3
+3  Van-Gelder-2017  0.01708399 0.00518760                                   declared route 2
+4      Rosman-2026  0.00433031 0.00120228                                   declared route 0
+5     Boriani-2014  0.00049166 0.00345784                                   declared route 2
+6      Kaplan-2019  0.00602086 0.00144063                    observed person-time counts, ir
+7   Go-Kaiser-2018  0.04560484 0.01504435                                    single contrast
+8  Van-Gelder-2017  0.01711706 0.00519925                  GL fitted cells, ci, frame counts
+9      Rosman-2026  0.00433031 0.00120228                                        independent
+10    Boriani-2014  0.00049166 0.00345784                  GL fitted cells, ir, person-years
+11     Kaplan-2019  0.00642319 0.00144844                                        independent
+12  Go-Kaiser-2018  0.04560484 0.01504435                                        independent
+13 Van-Gelder-2017  0.01889660 0.00529267                                        independent
+14     Rosman-2026  0.00433031 0.00120228                                        independent
+15    Boriani-2014  0.00061187 0.00322770                                        independent
+16     Kaplan-2019  0.00642319 0.00144844                                   declared route 0
+17  Go-Kaiser-2018  0.04560484 0.01504435                                   declared route 3
+18 Van-Gelder-2017  0.01708399 0.00518760                                   declared route 2
+19     Rosman-2026  0.00433031 0.00120228                                   declared route 0
+20    Boriani-2014  0.00049166 0.00345784                                   declared route 2
+21    ARTESIA-2024 -0.00429095 0.00897061                                   declared route 2
+22     Kaplan-2019  0.00602086 0.00144063                    observed person-time counts, ir
+23  Go-Kaiser-2018  0.04560484 0.01504435                                    single contrast
+24 Van-Gelder-2017  0.01711706 0.00519925                  GL fitted cells, ci, frame counts
+25     Rosman-2026  0.00433031 0.00120228                                        independent
+26    Boriani-2014  0.00049166 0.00345784                  GL fitted cells, ir, person-years
+27    ARTESIA-2024 -0.00480363 0.00876905                  GL fitted cells, ci, frame counts
+28     Kaplan-2019  0.00642319 0.00144844                                        independent
+29  Go-Kaiser-2018  0.04560484 0.01504435                                        independent
+30 Van-Gelder-2017  0.01889660 0.00529267                                        independent
+31     Rosman-2026  0.00433031 0.00120228                                        independent
+32    Boriani-2014  0.00061187 0.00322770                                        independent
+33    ARTESIA-2024  0.00186341 0.00986246                                        independent
+34       Chew-2022  0.00736870 0.00091621                                   declared route 0
+35 Peigh-Circ-2024  0.00229229 0.00025895                                   declared route 0
+36  CASTLE-AF-2021  0.00462224 0.00612048                                   declared route 3
+37       Chew-2022  0.00618790 0.00087240          GL fitted cells, ci, versioned input file
+38 Peigh-Circ-2024  0.00209138 0.00026097                  GL fitted cells, ci, frame counts
+39  CASTLE-AF-2021  0.00462224 0.00612048                                    single contrast
+40       Chew-2022  0.00736870 0.00091621                                        independent
+41 Peigh-Circ-2024  0.00229229 0.00025895                                        independent
+42  CASTLE-AF-2021  0.00462224 0.00612048                                        independent
+43     Kaplan-2019  0.00642319 0.00144844                                   declared route 0
+44  Go-Kaiser-2018  0.04560484 0.01504435                                   declared route 3
+45 Van-Gelder-2017  0.01708399 0.00518760                                   declared route 2
+46     Rosman-2026  0.00433031 0.00120228                                   declared route 0
+47    Boriani-2014  0.00049166 0.00345784                                   declared route 2
+48        Luo-2025  0.02411181 0.00695478                                   declared route 3
+49 Al-Gibbawi-2021 -0.00287769 0.00907969                                   declared route 2
+50     Kaplan-2019  0.00602086 0.00144063                    observed person-time counts, ir
+51  Go-Kaiser-2018  0.04560484 0.01504435                                    single contrast
+52 Van-Gelder-2017  0.01711706 0.00519925                  GL fitted cells, ci, frame counts
+53     Rosman-2026  0.00433031 0.00120228                                        independent
+54    Boriani-2014  0.00049166 0.00345784                  GL fitted cells, ir, person-years
+55        Luo-2025  0.02411181 0.00695478                                    single contrast
+56 Al-Gibbawi-2021 -0.00288720 0.00907947 GL fitted cells, ci, frame counts (DERIVED counts)
+57     Kaplan-2019  0.00642319 0.00144844                                        independent
+58  Go-Kaiser-2018  0.04560484 0.01504435                                        independent
+59 Van-Gelder-2017  0.01889660 0.00529267                                        independent
+60     Rosman-2026  0.00433031 0.00120228                                        independent
+61    Boriani-2014  0.00061187 0.00322770                                        independent
+62        Luo-2025  0.02411181 0.00695478                                        independent
+63 Al-Gibbawi-2021 -0.00137381 0.00894845                                        independent
+64     Kaplan-2019  0.00642319 0.00144844                                   declared route 0
+65  Go-Kaiser-2018  0.04560484 0.01504435                                   declared route 3
+66 Van-Gelder-2017  0.01708399 0.00518760                                   declared route 2
+67     Rosman-2026  0.00433031 0.00120228                                   declared route 0
+68    Boriani-2014  0.00049166 0.00345784                                   declared route 2
+69    ARTESIA-2024 -0.00429095 0.00897061                                   declared route 2
+70        Luo-2025  0.02411181 0.00695478                                   declared route 3
+71 Al-Gibbawi-2021 -0.00287769 0.00907969                                   declared route 2
+72     Kaplan-2019  0.00602086 0.00144063                    observed person-time counts, ir
+73  Go-Kaiser-2018  0.04560484 0.01504435                                    single contrast
+74 Van-Gelder-2017  0.01711706 0.00519925                  GL fitted cells, ci, frame counts
+75     Rosman-2026  0.00433031 0.00120228                                        independent
+76    Boriani-2014  0.00049166 0.00345784                  GL fitted cells, ir, person-years
+77    ARTESIA-2024 -0.00480363 0.00876905                  GL fitted cells, ci, frame counts
+78        Luo-2025  0.02411181 0.00695478                                    single contrast
+79 Al-Gibbawi-2021 -0.00288720 0.00907947 GL fitted cells, ci, frame counts (DERIVED counts)
+80     Kaplan-2019  0.00642319 0.00144844                                        independent
+81  Go-Kaiser-2018  0.04560484 0.01504435                                        independent
+82 Van-Gelder-2017  0.01889660 0.00529267                                        independent
+83     Rosman-2026  0.00433031 0.00120228                                        independent
+84    Boriani-2014  0.00061187 0.00322770                                        independent
+85    ARTESIA-2024  0.00186341 0.00986246                                        independent
+86        Luo-2025  0.02411181 0.00695478                                        independent
+87 Al-Gibbawi-2021 -0.00137381 0.00894845                                        independent
+88       Chew-2022  0.00736870 0.00091621                                   declared route 0
+89 Peigh-Circ-2024  0.00229229 0.00025895                                   declared route 0
+90  CASTLE-AF-2021  0.00462224 0.00612048                                   declared route 3
+91        Luo-2025  0.00152728 0.00312135                                   declared route 3
+92       Chew-2022  0.00618790 0.00087240          GL fitted cells, ci, versioned input file
+93 Peigh-Circ-2024  0.00209138 0.00026097                  GL fitted cells, ci, frame counts
+94  CASTLE-AF-2021  0.00462224 0.00612048                                    single contrast
+95        Luo-2025  0.00152728 0.00312135                                    single contrast
+96       Chew-2022  0.00736870 0.00091621                                        independent
+97 Peigh-Circ-2024  0.00229229 0.00025895                                        independent
+98  CASTLE-AF-2021  0.00462224 0.00612048                                        independent
+99        Luo-2025  0.00152728 0.00312135                                        independent
+
+Pooled (PM + HKSJ / Wald):
+   roster_set                                                                                analysis
+1         old                                               stroke Pool A, reported (declared routes)
+2         old                                               stroke Pool A, reported (declared routes)
+3         old  stroke Pool A, GL fitted cells + Kaplan person-time (registered method, executed late)
+4         old  stroke Pool A, GL fitted cells + Kaplan person-time (registered method, executed late)
+5         old                  stroke Pool A, all-independence (printed SENS-08: 1.079 (0.955-1.220))
+6         old                  stroke Pool A, all-independence (printed SENS-08: 1.079 (0.955-1.220))
+7         old                                               stroke Pool B, reported (declared routes)
+8         old                                               stroke Pool B, reported (declared routes)
+9         old  stroke Pool B, GL fitted cells + Kaplan person-time (registered method, executed late)
+10        old  stroke Pool B, GL fitted cells + Kaplan person-time (registered method, executed late)
+11        old                  stroke Pool B, all-independence (printed SENS-08: 1.067 (0.972-1.171))
+12        old                  stroke Pool B, all-independence (printed SENS-08: 1.067 (0.972-1.171))
+13        old                                                   mortality, reported (declared routes)
+14        old                                                   mortality, reported (declared routes)
+15        old                           mortality, GL fitted cells (registered method, executed late)
+16        old                           mortality, GL fitted cells (registered method, executed late)
+17        old                                                             mortality, all-independence
+18        old                                                             mortality, all-independence
+19        new                                              stroke Pool A+, reported (declared routes)
+20        new                                              stroke Pool A+, reported (declared routes)
+21        new stroke Pool A+, GL fitted cells + Kaplan person-time (registered method, executed late)
+22        new stroke Pool A+, GL fitted cells + Kaplan person-time (registered method, executed late)
+23        new                                                        stroke Pool A+, all-independence
+24        new                                                        stroke Pool A+, all-independence
+25        new                                              stroke Pool B+, reported (declared routes)
+26        new                                              stroke Pool B+, reported (declared routes)
+27        new stroke Pool B+, GL fitted cells + Kaplan person-time (registered method, executed late)
+28        new stroke Pool B+, GL fitted cells + Kaplan person-time (registered method, executed late)
+29        new                                                        stroke Pool B+, all-independence
+30        new                                                        stroke Pool B+, all-independence
+31        new                                                   mortality, reported (declared routes)
+32        new                                                   mortality, reported (declared routes)
+33        new                           mortality, GL fitted cells (registered method, executed late)
+34        new                           mortality, GL fitted cells (registered method, executed late)
+35        new                                                             mortality, all-independence
+36        new                                                             mortality, all-independence
+     ci k       tau2     I2     HR      lo     hi
+1  hksj 5 1.8477e-04 74.224 1.0751 0.95260 1.2132
+2  wald 5 1.8477e-04 74.224 1.0751 0.98708 1.1709
+3  hksj 5 1.8652e-04 73.629 1.0746 0.95167 1.2133
+4  wald 5 1.8652e-04 73.629 1.0746 0.98628 1.1708
+5  hksj 5 1.9304e-04 76.654 1.0783 0.95325 1.2198
+6  wald 5 1.9304e-04 76.654 1.0783 0.98845 1.1764
+7  hksj 6 1.6869e-04 69.997 1.0590 0.95848 1.1701
+8  wald 6 1.6869e-04 69.997 1.0590 0.98147 1.1427
+9  hksj 6 1.7354e-04 69.625 1.0581 0.95654 1.1704
+10 wald 6 1.7354e-04 69.625 1.0581 0.97974 1.1427
+11 hksj 6 1.4583e-04 71.029 1.0662 0.97043 1.1714
+12 wald 6 1.4583e-04 71.029 1.0662 0.99237 1.1455
+13 hksj 3 5.9894e-06 92.990 1.0547 0.96898 1.1481
+14 wald 3 5.9894e-06 92.990 1.0547 1.01477 1.0963
+15 hksj 3 3.8014e-06 90.180 1.0467 0.97667 1.1217
+16 wald 3 3.8014e-06 90.180 1.0467 1.01419 1.0802
+17 hksj 3 5.9894e-06 92.990 1.0547 0.96898 1.1481
+18 wald 3 5.9894e-06 92.990 1.0547 1.01477 1.0963
+19 hksj 7 1.5840e-04 74.520 1.0746 0.98616 1.1710
+20 wald 7 1.5840e-04 74.520 1.0746 1.00317 1.1512
+21 hksj 7 1.5957e-04 74.230 1.0742 0.98552 1.1709
+22 wald 7 1.5957e-04 74.230 1.0742 1.00257 1.1510
+23 hksj 7 1.5687e-04 75.905 1.0776 0.98934 1.1738
+24 wald 7 1.5687e-04 75.905 1.0776 1.00631 1.1540
+25 hksj 8 1.5321e-04 71.714 1.0630 0.98385 1.1486
+26 wald 8 1.5321e-04 71.714 1.0630 0.99697 1.1335
+27 hksj 8 1.5667e-04 71.583 1.0622 0.98245 1.1485
+28 wald 8 1.5667e-04 71.583 1.0622 0.99566 1.1333
+29 hksj 8 1.3163e-04 72.047 1.0696 0.99432 1.1506
+30 wald 8 1.3163e-04 72.047 1.0696 1.00682 1.1363
+31 hksj 4 4.8472e-06 89.534 1.0489 0.99496 1.1058
+32 wald 4 4.8472e-06 89.534 1.0489 1.01536 1.0836
+33 hksj 4 2.8458e-06 85.330 1.0429 0.99937 1.0883
+34 wald 4 2.8458e-06 85.330 1.0429 1.01587 1.0706
+35 hksj 4 4.8472e-06 89.534 1.0489 0.99496 1.1058
+36 wald 4 4.8472e-06 89.534 1.0489 1.01536 1.0836
+
+Within-study correlations:
+Kaplan-2019      observed person-time counts, ir                      off-diagonal correlations: 0.152
+Van-Gelder-2017  GL fitted cells, ci, frame counts                    off-diagonal correlations: 0.151, 0.258, 0.167
+Rosman-2026      independent                                          off-diagonal correlations: 0, 0, 0
+Boriani-2014     GL fitted cells, ir, person-years                    off-diagonal correlations: 0.106, 0.0731, 0.127, 0.0832, 0.145, 0.1, 0.122, 0.212, 0.147, 0.167
+ARTESIA-2024     GL fitted cells, ci, frame counts                    off-diagonal correlations: 0.537
+Chew-2022        GL fitted cells, ci, versioned input file            off-diagonal correlations: 0.365
+Peigh-Circ-2024  GL fitted cells, ci, frame counts                    off-diagonal correlations: 0.185, 0.143, 0.0771
+Al-Gibbawi-2021  GL fitted cells, ci, frame counts (DERIVED counts)   off-diagonal correlations: 0.195 
+[control] c07 stage1 by covariance             vs b07_stage1_by_covariance.csv       SKIPPED  (archived file not found)
+[control] c07 pools by covariance              vs b07_pools_by_covariance.csv        SKIPPED  (archived file not found)
+
+Fixed reading: the reported route stays the reported route; this table is reported beside it whatever it shows (CH-12).
+[wrote] c07_controls.csv
+
+Controls of c07: 0 PASS, 0 DIFF, 2 SKIPPED (controls report; they do not stop the run)
+[wrote] c07_sessionInfo.txt

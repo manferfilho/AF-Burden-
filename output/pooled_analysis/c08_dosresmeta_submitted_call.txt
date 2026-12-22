@@ -1,0 +1,52 @@
+== old roster: submitted-type call (qmd-04 PART B): type = 'cc', covariance = 'gl', method = 'reml', proc = '1stage'; studies without arm counts left out - a documentation run, not a reproduction:
+Call:  dosresmeta::dosresmeta(formula = log_HR ~ burden_value, id = study_id, 
+    type = "cc", cases = arm_n_events, n = arm_n_total, data = dd, 
+    se = log_se, covariance = "gl", method = "reml", proc = "1stage")
+
+One-stage random-effects meta-analysis
+Estimation method: REML
+Covariance approximation: Greenland & Longnecker
+
+Chi2 model: X2 = 2.4965 (df = 1), p-value = 0.1141
+
+Fixed-effects coefficients
+              Estimate  Std. Error       z  Pr(>|z|)  95%ci.lb  95%ci.ub   
+burden_value    0.0091      0.0058  1.5800    0.1141   -0.0022    0.0204   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1 
+
+Between-study random-effects (co)variance components
+  Std. Dev
+    0.0111
+
+5 studies, 13 values, 1 fixed and 1 random-effects parameters
+  logLik       AIC       BIC  
+-15.0150   34.0299   34.9997  
+
+
+== new roster: submitted-type call (qmd-04 PART B): type = 'cc', covariance = 'gl', method = 'reml', proc = '1stage'; studies without arm counts left out - a documentation run, not a reproduction:
+Call:  dosresmeta::dosresmeta(formula = log_HR ~ burden_value, id = study_id, 
+    type = "cc", cases = arm_n_events, n = arm_n_total, data = dd, 
+    se = log_se, covariance = "gl", method = "reml", proc = "1stage")
+
+One-stage random-effects meta-analysis
+Estimation method: REML
+Covariance approximation: Greenland & Longnecker
+
+Chi2 model: X2 = 2.3495 (df = 1), p-value = 0.1253
+
+Fixed-effects coefficients
+              Estimate  Std. Error       z  Pr(>|z|)  95%ci.lb  95%ci.ub   
+burden_value    0.0071      0.0046  1.5328    0.1253   -0.0020    0.0162   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1 
+
+Between-study random-effects (co)variance components
+  Std. Dev
+    0.0091
+
+6 studies, 15 values, 1 fixed and 1 random-effects parameters
+  logLik       AIC       BIC  
+-15.9838   35.9676   37.2457  
+
+

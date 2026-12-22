@@ -1,0 +1,85 @@
+Pooled-analysis batch c02 -- run at 2026-12-22 02:16:52 -03 -- R R version 4.5.2 (2025-10-31 ucrt)
+script  c02_stratification_by_family.R               md5 396c6b3a823ee3891994cdff8fdea7e5
+script  c_common.R                                   md5 caa72de26e5b288ee8b1b062e6d4d288
+script  c_pins.R                                     md5 d2c11a0c44e10328dc5a24ce1d408669
+helper  b_common.R                                   md5 8d72d0d278308195d60c612452a72e29 (pinned)
+input   data/added_cohorts.csv                       md5 0a006f94b2c2d1900d3bccc0cbdf070c (gate OK)
+input   data/stroke_original_cohorts.xlsx            md5 126581a35153cd12ab1b433fa0277e86 (gate OK)
+input   data/mortality_original_cohorts.xlsx         md5 34835067d40d794de76c51627dc56f81 (gate OK)
+input   code/pooled_analysis/stage1_router.R         md5 1b12e3c458925191381421dfda53d2d3 (gate OK)
+input   code/pooled_analysis/reml_tau2_max.R         md5 b72971caa7b040e2c91642982541d1a6 (gate OK)
+Label: every analysis in this batch is POST HOC unless its header says otherwise; it is reported whatever it shows.
+Rosters: OLD = the original cohorts (A k=5, B k=6, M k=3; used as controls); NEW = A+ k=7, B+ k=8, M+ k=4 (Luo-2025 both outcomes, Al-Gibbawi-2021 stroke only).
+
+gate A (old roster, k = 5): PM/HKSJ 1.076 0.954 1.213 vs printed 1.076 0.954 1.213 -> PASS
+gate B (old roster, k = 6): PM/HKSJ 1.060 0.960 1.170 vs printed 1.060 0.960 1.170 -> PASS
+gate M (old roster, k = 3): PM/HKSJ 1.055 0.969 1.148 vs printed 1.055 0.969 1.148 -> PASS
+Rosman 2026: the assigned percentages stored in the data file (5/25/60/92) are replaced in memory by the band midpoints 15/45/75/95 (decision of 13 December 2026); the gate above ran on the stored values.
+
+[wrote] c02_study_rows_stroke.csv
+[wrote] c02_pooled_rows_stroke.csv
+Stroke/TE study slopes per 10 pp, grouped by exposure family (new roster B+):
+             study              construct   tier HR_per_10pp lo_per_10pp hi_per_10pp
+7  Al-Gibbawi-2021        percent-of-time Tier 1     0.97163     0.81323      1.1609
+8   Go-Kaiser-2018        percent-of-time Tier 2     1.57783     1.17490      2.1189
+9         Luo-2025        percent-of-time Tier 2     1.27267     1.11050      1.4585
+10     Rosman-2026        percent-of-time Tier 1     1.04425     1.01994      1.0692
+11    ARTESIA-2024        longest episode Tier 1     0.95800     0.80354      1.1421
+12 Van-Gelder-2017        longest episode Tier 1     1.18630     1.07161      1.3133
+13    Boriani-2014 maximum daily duration Tier 1     1.00493     0.93908      1.0754
+14     Kaplan-2019 maximum daily duration Tier 1     1.06634     1.03649      1.0970
+
+Pooled rows (per 10 pp):
+  roster_set k
+1        old 4
+2        old 6
+3        old 5
+4        old 2
+5        new 4
+6        new 8
+7        new 7
+8        new 4
+                                                                                                                  studies
+1                                                             Kaplan-2019 + Van-Gelder-2017 + Boriani-2014 + ARTESIA-2024
+2                              Kaplan-2019 + Go-Kaiser-2018 + Van-Gelder-2017 + Rosman-2026 + Boriani-2014 + ARTESIA-2024
+3                                             Kaplan-2019 + Go-Kaiser-2018 + Van-Gelder-2017 + Rosman-2026 + Boriani-2014
+4                                                                                            Go-Kaiser-2018 + Rosman-2026
+5                                                             Kaplan-2019 + Van-Gelder-2017 + Boriani-2014 + ARTESIA-2024
+6 Kaplan-2019 + Go-Kaiser-2018 + Van-Gelder-2017 + Rosman-2026 + Boriani-2014 + ARTESIA-2024 + Luo-2025 + Al-Gibbawi-2021
+7                Kaplan-2019 + Go-Kaiser-2018 + Van-Gelder-2017 + Rosman-2026 + Boriani-2014 + Luo-2025 + Al-Gibbawi-2021
+8                                                               Go-Kaiser-2018 + Rosman-2026 + Luo-2025 + Al-Gibbawi-2021
+  PM_HR_10pp PM_HK_lo PM_HK_hi     I2 PI_t_km2_lo PI_t_km2_hi
+1     1.0590  0.92848   1.2079 64.719     0.75005      1.4952
+2     1.0908  0.93777   1.2688 69.997     0.73422      1.6205
+3     1.1159  0.92906   1.3403 74.224     0.68988      1.8049
+4         NA       NA       NA     NA          NA          NA
+5     1.0590  0.92848   1.2079 64.719     0.75005      1.4952
+6     1.0971  0.97563   1.2336 71.714     0.79163      1.5203
+7     1.1152  0.97911   1.2702 74.520     0.78491      1.5845
+8     1.1662  0.84565   1.6083 81.131     0.47534      2.8612
+[control] c02 stroke study rows                vs b02_study_rows_stroke.csv          SKIPPED  (archived file not found)
+[control] c02 stroke pooled rows               vs b02_pooled_rows_stroke.csv         SKIPPED  (archived file not found)
+[wrote] c02_study_rows_mortality.csv
+[wrote] c02_pooled_rows_mortality.csv
+
+Mortality study slopes per 10 pp (new roster M+; the AF-pattern family is Peigh alone):
+            study                                   construct   tier HR_per_10pp lo_per_10pp hi_per_10pp
+4       Chew-2022                             percent-of-time Tier 1      1.0765     1.05731      1.0960
+5 Peigh-Circ-2024                     AF pattern (categories) Tier 1      1.0232     1.01801      1.0284
+6  CASTLE-AF-2021 percent-of-time (binary; direction assumed) Tier 1      1.0473     0.92892      1.1808
+7        Luo-2025       percent-of-time (binary: high vs low) Tier 2      1.0154     0.95513      1.0794
+
+Mortality pooled rows (per 10 pp):
+  roster_set k                               studies PM_HR_10pp PM_HK_lo PM_HK_hi    I2 PI_t_km2_lo
+1        old 2            Chew-2022 + CASTLE-AF-2021         NA       NA       NA    NA          NA
+2        new 3 Chew-2022 + CASTLE-AF-2021 + Luo-2025     1.0602  0.98433   1.1419 40.49     0.76895
+  PI_t_km2_hi
+1          NA
+2      1.4618
+[control] c02 mortality study rows             vs b02_study_rows_mortality.csv       SKIPPED  (archived file not found)
+
+Fixed reading: the stratification is descriptive; it is confounded with effect measure and monitoring tier, depends on assigned coordinates, and does not test whether the exposure construct modifies the association. The words 'robust', 'confirms' and 'consistent across constructs' are not available.
+[wrote] c02_controls.csv
+
+Controls of c02: 0 PASS, 0 DIFF, 3 SKIPPED (controls report; they do not stop the run)
+[wrote] c02_sessionInfo.txt

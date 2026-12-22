@@ -1,0 +1,96 @@
+== pool A (old roster, k = 5) ==
+PM root tau2 (direct) = 0.0184771 ; metafor rma(method='PM') default control tau2 = 0.0184796 ; control = list(tol = 1e-14) tau2 = 0.0184771
+predict() at the fixed PM root, test = 'knha' (t on k - 1):
+
+    pred   ci.lb   ci.ub   pi.lb   pi.ub 
+ 1.11589 0.92906 1.34028 0.73353 1.69754 
+
+confint() on rma(method = 'PM') - Q-profile CI for tau2 (compare with tau2_QP_lo/hi):
+
+       estimate   ci.lb    ci.ub 
+tau^2    0.0185  0.0012   0.2602 
+tau      0.1359  0.0344   0.5101 
+I^2(%)  97.1641 68.7151  99.7931 
+H^2     35.2618  3.1964 483.3930 
+
+
+== pool B (old roster, k = 6) ==
+PM root tau2 (direct) = 0.0168694 ; metafor rma(method='PM') default control tau2 = 0.0168701 ; control = list(tol = 1e-14) tau2 = 0.0168694
+predict() at the fixed PM root, test = 'knha' (t on k - 1):
+
+    pred   ci.lb   ci.ub   pi.lb   pi.ub 
+ 1.09078 0.93777 1.26876 0.75609 1.57363 
+
+confint() on rma(method = 'PM') - Q-profile CI for tau2 (compare with tau2_QP_lo/hi):
+
+       estimate   ci.lb    ci.ub 
+tau^2    0.0169  0.0009   0.1804 
+tau      0.1299  0.0308   0.4247 
+I^2(%)  96.2427 58.9992  99.6362 
+H^2     26.6147  2.4390 274.8815 
+
+
+== pool M (old roster, k = 3) ==
+PM root tau2 (direct) = 0.000598945 ; metafor rma(method='PM') default control tau2 = 0.000621386 ; control = list(tol = 1e-14) tau2 = 0.000598945
+predict() at the fixed PM root, test = 'knha' (t on k - 1):
+
+    pred   ci.lb   ci.ub   pi.lb   pi.ub 
+ 1.04785 0.97274 1.12877 0.92111 1.19204 
+
+confint() on rma(method = 'PM') - Q-profile CI for tau2 (compare with tau2_QP_lo/hi):
+
+       estimate   ci.lb    ci.ub 
+tau^2    0.0006  0.0001   0.0254 
+tau      0.0249  0.0119   0.1595 
+I^2(%)  87.5141 61.4655  99.6526 
+H^2      8.0090  2.5951 287.8659 
+
+
+== pool A+ (new roster, k = 7) ==
+PM root tau2 (direct) = 0.0158404 ; metafor rma(method='PM') default control tau2 = 0.0158489 ; control = list(tol = 1e-14) tau2 = 0.0158404
+predict() at the fixed PM root, test = 'knha' (t on k - 1):
+
+    pred   ci.lb   ci.ub   pi.lb   pi.ub 
+ 1.11522 0.97911 1.27025 0.79828 1.55798 
+
+confint() on rma(method = 'PM') - Q-profile CI for tau2 (compare with tau2_QP_lo/hi):
+
+       estimate   ci.lb    ci.ub 
+tau^2    0.0158  0.0022   0.1249 
+tau      0.1259  0.0472   0.3533 
+I^2(%)  95.4140 74.5204  99.3936 
+H^2     21.8053  3.9247 164.8975 
+
+
+== pool B+ (new roster, k = 8) ==
+PM root tau2 (direct) = 0.0153206 ; metafor rma(method='PM') default control tau2 = 0.0153264 ; control = list(tol = 1e-14) tau2 = 0.0153206
+predict() at the fixed PM root, test = 'knha' (t on k - 1):
+
+    pred   ci.lb   ci.ub   pi.lb   pi.ub 
+ 1.09706 0.97563 1.23361 0.80037 1.50374 
+
+confint() on rma(method = 'PM') - Q-profile CI for tau2 (compare with tau2_QP_lo/hi):
+
+       estimate   ci.lb    ci.ub 
+tau^2    0.0153  0.0022   0.1037 
+tau      0.1238  0.0464   0.3221 
+I^2(%)  94.6307 71.2687  99.1685 
+H^2     18.6243  3.4805 120.2665 
+
+
+== pool M+ (new roster, k = 4) ==
+PM root tau2 (direct) = 0.000484723 ; metafor rma(method='PM') default control tau2 = 0.000473942 ; control = list(tol = 1e-14) tau2 = 0.000484723
+predict() at the fixed PM root, test = 'knha' (t on k - 1):
+
+    pred   ci.lb   ci.ub   pi.lb   pi.ub 
+ 1.04280 0.99557 1.09227 0.95878 1.13419 
+
+confint() on rma(method = 'PM') - Q-profile CI for tau2 (compare with tau2_QP_lo/hi):
+
+       estimate   ci.lb   ci.ub 
+tau^2    0.0005  0.0001  0.0092 
+tau      0.0218  0.0113  0.0962 
+I^2(%)  79.4394 51.1666 98.6910 
+H^2      4.8637  2.0478 76.3937 
+
+

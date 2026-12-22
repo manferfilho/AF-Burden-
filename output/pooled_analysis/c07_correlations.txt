@@ -1,0 +1,8 @@
+Kaplan-2019      observed person-time counts, ir                      off-diagonal correlations: 0.152
+Van-Gelder-2017  GL fitted cells, ci, frame counts                    off-diagonal correlations: 0.151, 0.258, 0.167
+Rosman-2026      independent                                          off-diagonal correlations: 0, 0, 0
+Boriani-2014     GL fitted cells, ir, person-years                    off-diagonal correlations: 0.106, 0.0731, 0.127, 0.0832, 0.145, 0.1, 0.122, 0.212, 0.147, 0.167
+ARTESIA-2024     GL fitted cells, ci, frame counts                    off-diagonal correlations: 0.537
+Chew-2022        GL fitted cells, ci, versioned input file            off-diagonal correlations: 0.365
+Peigh-Circ-2024  GL fitted cells, ci, frame counts                    off-diagonal correlations: 0.185, 0.143, 0.0771
+Al-Gibbawi-2021  GL fitted cells, ci, frame counts (DERIVED counts)   off-diagonal correlations: 0.195

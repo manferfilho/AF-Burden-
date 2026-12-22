@@ -1,0 +1,127 @@
+Pooled-analysis batch c15 -- run at 2026-12-22 02:20:00 -03 -- R R version 4.5.2 (2025-10-31 ucrt)
+script  c15_post_hoc_additions.R                     md5 6640c12fd4bde024c05537c71115a485
+script  c_common.R                                   md5 caa72de26e5b288ee8b1b062e6d4d288
+script  c_pins.R                                     md5 d2c11a0c44e10328dc5a24ce1d408669
+helper  b_common.R                                   md5 8d72d0d278308195d60c612452a72e29 (pinned)
+input   data/added_cohorts.csv                       md5 0a006f94b2c2d1900d3bccc0cbdf070c (gate OK)
+input   data/stroke_original_cohorts.xlsx            md5 126581a35153cd12ab1b433fa0277e86 (gate OK)
+input   data/mortality_original_cohorts.xlsx         md5 34835067d40d794de76c51627dc56f81 (gate OK)
+input   code/pooled_analysis/stage1_router.R         md5 1b12e3c458925191381421dfda53d2d3 (gate OK)
+input   code/pooled_analysis/reml_tau2_max.R         md5 b72971caa7b040e2c91642982541d1a6 (gate OK)
+Label: every analysis in this batch is POST HOC unless its header says otherwise; it is reported whatever it shows.
+Rosters: OLD = the original cohorts (A k=5, B k=6, M k=3; used as controls); NEW = A+ k=7, B+ k=8, M+ k=4 (Luo-2025 both outcomes, Al-Gibbawi-2021 stroke only).
+
+gate A (old roster, k = 5): PM/HKSJ 1.076 0.954 1.213 vs printed 1.076 0.954 1.213 -> PASS
+gate B (old roster, k = 6): PM/HKSJ 1.060 0.960 1.170 vs printed 1.060 0.960 1.170 -> PASS
+gate M (old roster, k = 3): PM/HKSJ 1.055 0.969 1.148 vs printed 1.055 0.969 1.148 -> PASS
+Rosman 2026: the assigned percentages stored in the data file (5/25/60/92) are replaced in memory by the band midpoints 15/45/75/95 (decision of 13 December 2026); the gate above ran on the stored values.
+
+[wrote] c15_post_hoc_additions.csv
+[wrote] c15_study_slopes.csv
+Post hoc additions (PM + unmodified HKSJ; anchor 6.6 % stroke, 11.4 % mortality):
+   pool variant                                                      scenario k  PM_HR PM_HK_lo PM_HK_hi
+1    A+      V0                                        V0 reported new roster 7 1.0746  0.98616   1.1710
+2    A+      V1                                           V1 without Luo-2025 6 1.0600  0.96150   1.1685
+3    A+      V2                                    V2 without Al-Gibbawi-2021 6 1.0882  0.98712   1.1996
+4    A+      V3         V3 Luo-J-2021 in place of Luo-2025 (replacement only) 7 1.0731  0.98505   1.1690
+5    A+     V3b  V3b Luo-J-2021 in place of Luo-2025, without Al-Gibbawi-2021 6 1.0866  0.98583   1.1978
+6    A+      V4   V4 Luo-2025 Table S7 estimates (alternative adjustment set) 7 1.0759  0.98575   1.1743
+7    A+      V5               V5 Luo-2025 per-10 % slope (coordinates 0 / 10) 7 1.0691  0.98803   1.1569
+8    A+      V6   V6 Al-Gibbawi coordinates at lower band bounds (0 / 1 / 10) 7 1.0831  0.99576   1.1781
+9    A+      V7 V7 Al-Gibbawi coordinates at upper band bounds (1 / 10 / 100) 7 1.0727  0.98534   1.1678
+10   A+      V8   V8 Luo-2025 coordinates at range midpoints (7.645 / 57.645) 7 1.0718  0.98680   1.1640
+11   B+      V0                                        V0 reported new roster 8 1.0630  0.98385   1.1486
+12   B+      V1                                           V1 without Luo-2025 7 1.0481  0.96498   1.1384
+13   B+      V2                                    V2 without Al-Gibbawi-2021 7 1.0738  0.98371   1.1721
+14   B+      V3         V3 Luo-J-2021 in place of Luo-2025 (replacement only) 8 1.0615  0.98288   1.1465
+15   B+     V3b  V3b Luo-J-2021 in place of Luo-2025, without Al-Gibbawi-2021 7 1.0723  0.98262   1.1702
+16   B+      V4   V4 Luo-2025 Table S7 estimates (alternative adjustment set) 8 1.0640  0.98341   1.1513
+17   B+      V5               V5 Luo-2025 per-10 % slope (coordinates 0 / 10) 8 1.0588  0.98595   1.1371
+18   B+      V6   V6 Al-Gibbawi coordinates at lower band bounds (0 / 1 / 10) 8 1.0702  0.99038   1.1564
+19   B+      V7 V7 Al-Gibbawi coordinates at upper band bounds (1 / 10 / 100) 8 1.0615  0.98345   1.1458
+20   B+      V8   V8 Luo-2025 coordinates at range midpoints (7.645 / 57.645) 8 1.0608  0.98459   1.1428
+21   M+      V0                                        V0 reported new roster 4 1.0489  0.99496   1.1058
+22   M+      V1                                           V1 without Luo-2025 3 1.0547  0.96898   1.1481
+23   M+      V3         V3 Luo-J-2021 in place of Luo-2025 (replacement only) 4 1.0709  0.98988   1.1584
+24   M+      V4   V4 Luo-2025 Table S7 estimates (alternative adjustment set) 4 1.0479  0.99113   1.1080
+25   M+      V5               V5 Luo-2025 per-10 % slope (coordinates 0 / 10) 4 1.0361  0.96159   1.1164
+26   M+      V8   V8 Luo-2025 coordinates at range midpoints (7.645 / 57.645) 4 1.0478  0.99315   1.1054
+   per10pp_HR per10pp_lo per10pp_hi       tau2     I2
+1      1.1152    0.97911     1.2702 1.5840e-04 74.520
+2      1.0922    0.94224     1.2661 1.5976e-04 69.389
+3      1.1366    0.98055     1.3175 1.6375e-04 77.947
+4      1.1128    0.97744     1.2669 1.5453e-04 71.814
+5      1.1342    0.97861     1.3145 1.6055e-04 75.527
+6      1.1172    0.97849     1.2756 1.6469e-04 74.681
+7      1.1066    0.98192     1.2471 1.3408e-04 77.922
+8      1.1286    0.99358     1.2819 1.3207e-04 73.738
+9      1.1122    0.97787     1.2650 1.6092e-04 75.721
+10     1.1107    0.98007     1.2588 1.4558e-04 73.922
+11     1.0971    0.97563     1.2336 1.5321e-04 71.714
+12     1.0738    0.94742     1.2171 1.4118e-04 65.640
+13     1.1139    0.97542     1.2721 1.6618e-04 74.886
+14     1.0947    0.97417     1.2301 1.4883e-04 68.839
+15     1.1116    0.97378     1.2689 1.6238e-04 72.256
+16     1.0986    0.97497     1.2379 1.5922e-04 71.880
+17     1.0905    0.97880     1.2150 1.2966e-04 75.405
+18     1.1082    0.98546     1.2463 1.3622e-04 70.910
+19     1.0947    0.97504     1.2291 1.5443e-04 72.952
+20     1.0935    0.97674     1.2242 1.4073e-04 71.090
+21     1.0428    0.99557     1.0923 4.8472e-06 89.534
+22     1.0479    0.97274     1.1288 5.9894e-06 92.990
+23     1.0619    0.99112     1.1377 1.1975e-05 91.236
+24     1.0419    0.99221     1.0941 5.4257e-06 89.610
+25     1.0316    0.96622     1.1014 1.2116e-05 90.778
+26     1.0418    0.99399     1.0919 5.1633e-06 89.567
+
+The Luo cohort in each of its parametrisations and Luo-J-2021 (study-level slopes, HR per 10 pp):
+    pool variant           study           b        se HR_per10pp HR_per10pp_lo HR_per10pp_hi
+6     A+      V0        Luo-2025  0.02411181 0.0069548    1.27267       1.11050        1.4585
+7     A+      V0 Al-Gibbawi-2021 -0.00287769 0.0090797    0.97163       0.81323        1.1609
+13    A+      V1 Al-Gibbawi-2021 -0.00287769 0.0090797    0.97163       0.81323        1.1609
+19    A+      V2        Luo-2025  0.02411181 0.0069548    1.27267       1.11050        1.4585
+25    A+      V3 Al-Gibbawi-2021 -0.00287769 0.0090797    0.97163       0.81323        1.1609
+26    A+      V3      Luo-J-2021  0.02408280 0.0084012    1.27230       1.07914        1.5000
+32    A+     V3b      Luo-J-2021  0.02408280 0.0084012    1.27230       1.07914        1.5000
+38    A+      V4        Luo-2025  0.02539344 0.0073586    1.28909       1.11595        1.4891
+39    A+      V4 Al-Gibbawi-2021 -0.00287769 0.0090797    0.97163       0.81323        1.1609
+45    A+      V5        Luo-2025  0.01823216 0.0038337    1.20000       1.11314        1.2936
+46    A+      V5 Al-Gibbawi-2021 -0.00287769 0.0090797    0.97163       0.81323        1.1609
+52    A+      V6        Luo-2025  0.02411181 0.0069548    1.27267       1.11050        1.4585
+53    A+      V6 Al-Gibbawi-2021 -0.01498416 0.0494945    0.86084       0.32631        2.2710
+59    A+      V7        Luo-2025  0.02411181 0.0069548    1.27267       1.11050        1.4585
+60    A+      V7 Al-Gibbawi-2021 -0.00159127 0.0049982    0.98421       0.89237        1.0855
+66    A+      V8        Luo-2025  0.02136306 0.0061619    1.23817       1.09731        1.3971
+67    A+      V8 Al-Gibbawi-2021 -0.00287769 0.0090797    0.97163       0.81323        1.1609
+74    B+      V0        Luo-2025  0.02411181 0.0069548    1.27267       1.11050        1.4585
+75    B+      V0 Al-Gibbawi-2021 -0.00287769 0.0090797    0.97163       0.81323        1.1609
+82    B+      V1 Al-Gibbawi-2021 -0.00287769 0.0090797    0.97163       0.81323        1.1609
+89    B+      V2        Luo-2025  0.02411181 0.0069548    1.27267       1.11050        1.4585
+96    B+      V3 Al-Gibbawi-2021 -0.00287769 0.0090797    0.97163       0.81323        1.1609
+97    B+      V3      Luo-J-2021  0.02408280 0.0084012    1.27230       1.07914        1.5000
+104   B+     V3b      Luo-J-2021  0.02408280 0.0084012    1.27230       1.07914        1.5000
+111   B+      V4        Luo-2025  0.02539344 0.0073586    1.28909       1.11595        1.4891
+112   B+      V4 Al-Gibbawi-2021 -0.00287769 0.0090797    0.97163       0.81323        1.1609
+119   B+      V5        Luo-2025  0.01823216 0.0038337    1.20000       1.11314        1.2936
+120   B+      V5 Al-Gibbawi-2021 -0.00287769 0.0090797    0.97163       0.81323        1.1609
+127   B+      V6        Luo-2025  0.02411181 0.0069548    1.27267       1.11050        1.4585
+128   B+      V6 Al-Gibbawi-2021 -0.01498416 0.0494945    0.86084       0.32631        2.2710
+135   B+      V7        Luo-2025  0.02411181 0.0069548    1.27267       1.11050        1.4585
+136   B+      V7 Al-Gibbawi-2021 -0.00159127 0.0049982    0.98421       0.89237        1.0855
+143   B+      V8        Luo-2025  0.02136306 0.0061619    1.23817       1.09731        1.3971
+144   B+      V8 Al-Gibbawi-2021 -0.00287769 0.0090797    0.97163       0.81323        1.1609
+148   M+      V0        Luo-2025  0.00152728 0.0031213    1.01539       0.95513        1.0794
+155   M+      V3      Luo-J-2021  0.01327808 0.0044351    1.14200       1.04692        1.2457
+159   M+      V4        Luo-2025  0.00066724 0.0034014    1.00669       0.94177        1.0761
+163   M+      V5        Luo-2025 -0.00202027 0.0023325    0.98000       0.93621        1.0258
+167   M+      V8        Luo-2025  0.00135317 0.0027655    1.01362       0.96014        1.0701
+[control] c15 V0 equals the reported pool A+                   PASS
+[control] c15 V0 equals the reported pool B+                   PASS
+[control] c15 V0 equals the reported pool M+                   PASS
+[control] c15 M+ V1 (without Luo-2025) equals the old M pool   PASS
+
+Fixed reading: Luo-J-2021 replaces Luo-2025 and is never added to it (overlapping registries); every row here is post hoc, none replaces the reported pool, and the coordinate rows (V6-V8) show how far an assumed band bound moves the estimate, they do not select a value.
+[wrote] c15_controls.csv
+
+Controls of c15: 4 PASS, 0 DIFF, 0 SKIPPED (controls report; they do not stop the run)
+[wrote] c15_sessionInfo.txt

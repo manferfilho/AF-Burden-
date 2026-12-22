@@ -1,0 +1,5 @@
+"control","archive","status","n_cells","max_rel_diff","detail"
+"c15 V0 equals the reported pool A+","this run (c_cells)","PASS",3,NA,""
+"c15 V0 equals the reported pool B+","this run (c_cells)","PASS",3,NA,""
+"c15 V0 equals the reported pool M+","this run (c_cells)","PASS",3,NA,""
+"c15 M+ V1 (without Luo-2025) equals the old M pool","this run (c_cells)","PASS",3,NA,""

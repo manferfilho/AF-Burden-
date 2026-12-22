@@ -1,0 +1,33 @@
+Pooled-analysis batch c12 -- run at 2026-12-22 02:19:46 -03 -- R R version 4.5.2 (2025-10-31 ucrt)
+script  c12_session_versions.R                       md5 553405fd5fc83130b3e5351838a1bc6c
+script  c_common.R                                   md5 caa72de26e5b288ee8b1b062e6d4d288
+script  c_pins.R                                     md5 d2c11a0c44e10328dc5a24ce1d408669
+helper  b_common.R                                   md5 8d72d0d278308195d60c612452a72e29 (pinned)
+input   data/added_cohorts.csv                       md5 0a006f94b2c2d1900d3bccc0cbdf070c (gate OK)
+input   code/pooled_analysis/stage1_router.R         md5 1b12e3c458925191381421dfda53d2d3 (gate OK)
+input   code/pooled_analysis/reml_tau2_max.R         md5 b72971caa7b040e2c91642982541d1a6 (gate OK)
+Label: every analysis in this batch is POST HOC unless its header says otherwise; it is reported whatever it shows.
+Rosters: OLD = the original cohorts (A k=5, B k=6, M k=3; used as controls); NEW = A+ k=7, B+ k=8, M+ k=4 (Luo-2025 both outcomes, Al-Gibbawi-2021 stroke only).
+
+gate A (old roster, k = 5): PM/HKSJ 1.076 0.954 1.213 vs printed 1.076 0.954 1.213 -> PASS
+gate B (old roster, k = 6): PM/HKSJ 1.060 0.960 1.170 vs printed 1.060 0.960 1.170 -> PASS
+gate M (old roster, k = 3): PM/HKSJ 1.055 0.969 1.148 vs printed 1.055 0.969 1.148 -> PASS
+Rosman 2026: the assigned percentages stored in the data file (5/25/60/92) are replaced in memory by the band midpoints 15/45/75/95 (decision of 13 December 2026); the gate above ran on the stored values.
+
+[wrote] c12_versions.csv
+    component                           version
+1           R R version 4.5.2 (2025-10-31 ucrt)
+2    platform                x86_64-w64-mingw32
+3     metafor                             5.0.1
+4      readxl                             1.5.0
+5    jsonlite                             2.0.0
+6  dosresmeta                             2.2.0
+7        here                             1.0.2
+8        brms                            2.23.0
+9    cmdstanr                             0.8.0
+10    CmdStan                            2.38.0
+11  posterior                             1.7.0
+12        loo                             2.9.0
+13      rstan                            2.32.7
+14     Quarto                            1.9.38
+[wrote] c12_sessionInfo.txt

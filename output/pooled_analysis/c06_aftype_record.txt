@@ -1,0 +1,216 @@
+==== independence (earlier subgroup construction) ( old roster ) ====
+Interaction under the registered rule: NOT ESTIMABLE (strata with fewer than three cohorts: Mixed k = 3; Clinical-AF k = 1; SCAF k = 1).
+For the record only (POST HOC): numeric 0/0.5/1 trend, PM + Knapp-Hartung, metafor default PM stop:
+
+Mixed-Effects Model (k = 5; tau^2 estimator: PM)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0003 (SE = 0.0003)
+tau (square root of estimated tau^2 value):             0.0174
+I^2 (residual heterogeneity / unaccounted variability): 98.64%
+H^2 (unaccounted variability / sampling variability):   73.31
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 3) = 14.7640, p-val = 0.0020
+
+Test of Moderators (coefficient 2):
+F(df1 = 1, df2 = 3) = 0.4433, p-val = 0.5532
+
+Model Results:
+
+         estimate      se    tval  df    pval    ci.lb   ci.ub    
+intrcpt    0.0041  0.0146  0.2797   3  0.7979  -0.0423  0.0504    
+num        0.0179  0.0268  0.6658   3  0.5532  -0.0675  0.1032    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Same, control = list(tol = 1e-14):
+
+Mixed-Effects Model (k = 5; tau^2 estimator: PM)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0003 (SE = 0.0002)
+tau (square root of estimated tau^2 value):             0.0159
+I^2 (residual heterogeneity / unaccounted variability): 98.36%
+H^2 (unaccounted variability / sampling variability):   61.06
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 3) = 14.7640, p-val = 0.0020
+
+Test of Moderators (coefficient 2):
+F(df1 = 1, df2 = 3) = 0.3752, p-val = 0.5835
+
+Model Results:
+
+         estimate      se    tval  df    pval    ci.lb   ci.ub    
+intrcpt    0.0044  0.0145  0.3061   3  0.7796  -0.0416  0.0504    
+num        0.0165  0.0269  0.6125   3  0.5835  -0.0691  0.1021    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Interval method: metafor test = 'knha' = unmodified Hartung-Knapp (no truncation of q at 1).
+
+==== declared routes (primary construction) ( old roster ) ====
+Interaction under the registered rule: NOT ESTIMABLE (strata with fewer than three cohorts: Mixed k = 3; Clinical-AF k = 1; SCAF k = 1).
+For the record only (POST HOC): numeric 0/0.5/1 trend, PM + Knapp-Hartung, metafor default PM stop:
+
+Mixed-Effects Model (k = 5; tau^2 estimator: PM)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0002 (SE = 0.0002)
+tau (square root of estimated tau^2 value):             0.0154
+I^2 (residual heterogeneity / unaccounted variability): 98.23%
+H^2 (unaccounted variability / sampling variability):   56.36
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 3) = 13.8869, p-val = 0.0031
+
+Test of Moderators (coefficient 2):
+F(df1 = 1, df2 = 3) = 0.4802, p-val = 0.5382
+
+Model Results:
+
+         estimate      se    tval  df    pval    ci.lb   ci.ub    
+intrcpt    0.0032  0.0140  0.2307   3  0.8324  -0.0413  0.0477    
+num        0.0181  0.0261  0.6930   3  0.5382  -0.0650  0.1012    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Same, control = list(tol = 1e-14):
+
+Mixed-Effects Model (k = 5; tau^2 estimator: PM)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0002 (SE = 0.0002)
+tau (square root of estimated tau^2 value):             0.0153
+I^2 (residual heterogeneity / unaccounted variability): 98.19%
+H^2 (unaccounted variability / sampling variability):   55.29
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 3) = 13.8869, p-val = 0.0031
+
+Test of Moderators (coefficient 2):
+F(df1 = 1, df2 = 3) = 0.4718, p-val = 0.5415
+
+Model Results:
+
+         estimate      se    tval  df    pval    ci.lb   ci.ub    
+intrcpt    0.0033  0.0140  0.2338   3  0.8302  -0.0412  0.0477    
+num        0.0179  0.0261  0.6869   3  0.5415  -0.0652  0.1010    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Interval method: metafor test = 'knha' = unmodified Hartung-Knapp (no truncation of q at 1).
+
+==== independence (earlier subgroup construction) ( new roster ) ====
+Interaction under the registered rule: NOT ESTIMABLE (strata with fewer than three cohorts: Mixed k = 4; Clinical-AF k = 2; SCAF k = 1).
+For the record only (POST HOC): numeric 0/0.5/1 trend, PM + Knapp-Hartung, metafor default PM stop:
+
+Mixed-Effects Model (k = 7; tau^2 estimator: PM)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0002 (SE = 0.0001)
+tau (square root of estimated tau^2 value):             0.0123
+I^2 (residual heterogeneity / unaccounted variability): 95.92%
+H^2 (unaccounted variability / sampling variability):   24.54
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 5) = 24.7829, p-val = 0.0002
+
+Test of Moderators (coefficient 2):
+F(df1 = 1, df2 = 5) = 0.9402, p-val = 0.3768
+
+Model Results:
+
+         estimate      se    tval  df    pval    ci.lb   ci.ub    
+intrcpt    0.0022  0.0108  0.2031   5  0.8471  -0.0255  0.0299    
+num        0.0172  0.0178  0.9696   5  0.3768  -0.0284  0.0628    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Same, control = list(tol = 1e-14):
+
+Mixed-Effects Model (k = 7; tau^2 estimator: PM)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0002 (SE = 0.0001)
+tau (square root of estimated tau^2 value):             0.0126
+I^2 (residual heterogeneity / unaccounted variability): 96.08%
+H^2 (unaccounted variability / sampling variability):   25.52
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 5) = 24.7829, p-val = 0.0002
+
+Test of Moderators (coefficient 2):
+F(df1 = 1, df2 = 5) = 0.9591, p-val = 0.3724
+
+Model Results:
+
+         estimate      se    tval  df    pval    ci.lb   ci.ub    
+intrcpt    0.0021  0.0108  0.1972   5  0.8514  -0.0256  0.0299    
+num        0.0174  0.0178  0.9793   5  0.3724  -0.0283  0.0631    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Interval method: metafor test = 'knha' = unmodified Hartung-Knapp (no truncation of q at 1).
+
+==== declared routes (primary construction) ( new roster ) ====
+Interaction under the registered rule: NOT ESTIMABLE (strata with fewer than three cohorts: Mixed k = 4; Clinical-AF k = 2; SCAF k = 1).
+For the record only (POST HOC): numeric 0/0.5/1 trend, PM + Knapp-Hartung, metafor default PM stop:
+
+Mixed-Effects Model (k = 7; tau^2 estimator: PM)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0001 (SE = 0.0001)
+tau (square root of estimated tau^2 value):             0.0122
+I^2 (residual heterogeneity / unaccounted variability): 95.78%
+H^2 (unaccounted variability / sampling variability):   23.69
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 5) = 23.2660, p-val = 0.0003
+
+Test of Moderators (coefficient 2):
+F(df1 = 1, df2 = 5) = 1.1523, p-val = 0.3321
+
+Model Results:
+
+         estimate      se    tval  df    pval    ci.lb   ci.ub    
+intrcpt    0.0009  0.0106  0.0895   5  0.9321  -0.0263  0.0281    
+num        0.0187  0.0174  1.0734   5  0.3321  -0.0261  0.0636    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Same, control = list(tol = 1e-14):
+
+Mixed-Effects Model (k = 7; tau^2 estimator: PM)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0002 (SE = 0.0001)
+tau (square root of estimated tau^2 value):             0.0123
+I^2 (residual heterogeneity / unaccounted variability): 95.83%
+H^2 (unaccounted variability / sampling variability):   23.98
+R^2 (amount of heterogeneity accounted for):            4.27%
+
+Test for Residual Heterogeneity:
+QE(df = 5) = 23.2660, p-val = 0.0003
+
+Test of Moderators (coefficient 2):
+F(df1 = 1, df2 = 5) = 1.1587, p-val = 0.3309
+
+Model Results:
+
+         estimate      se    tval  df    pval    ci.lb   ci.ub    
+intrcpt    0.0009  0.0106  0.0876   5  0.9336  -0.0263  0.0282    
+num        0.0188  0.0175  1.0764   5  0.3309  -0.0261  0.0637    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Interval method: metafor test = 'knha' = unmodified Hartung-Knapp (no truncation of q at 1).
+

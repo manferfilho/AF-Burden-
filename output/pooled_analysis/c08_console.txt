@@ -1,0 +1,51 @@
+Pooled-analysis batch c08 -- run at 2026-12-22 02:17:08 -03 -- R R version 4.5.2 (2025-10-31 ucrt)
+script  c08_onestage_verification.R                  md5 396b27e8c63902e14bc37d3029251d28
+script  c_common.R                                   md5 caa72de26e5b288ee8b1b062e6d4d288
+script  c_pins.R                                     md5 d2c11a0c44e10328dc5a24ce1d408669
+helper  b_common.R                                   md5 8d72d0d278308195d60c612452a72e29 (pinned)
+input   data/added_cohorts.csv                       md5 0a006f94b2c2d1900d3bccc0cbdf070c (gate OK)
+input   data/stroke_original_cohorts.xlsx            md5 126581a35153cd12ab1b433fa0277e86 (gate OK)
+input   data/mortality_original_cohorts.xlsx         md5 34835067d40d794de76c51627dc56f81 (gate OK)
+input   code/pooled_analysis/stage1_router.R         md5 1b12e3c458925191381421dfda53d2d3 (gate OK)
+input   code/pooled_analysis/reml_tau2_max.R         md5 b72971caa7b040e2c91642982541d1a6 (gate OK)
+Label: every analysis in this batch is POST HOC unless its header says otherwise; it is reported whatever it shows.
+Rosters: OLD = the original cohorts (A k=5, B k=6, M k=3; used as controls); NEW = A+ k=7, B+ k=8, M+ k=4 (Luo-2025 both outcomes, Al-Gibbawi-2021 stroke only).
+
+gate A (old roster, k = 5): PM/HKSJ 1.076 0.954 1.213 vs printed 1.076 0.954 1.213 -> PASS
+gate B (old roster, k = 6): PM/HKSJ 1.060 0.960 1.170 vs printed 1.060 0.960 1.170 -> PASS
+gate M (old roster, k = 3): PM/HKSJ 1.055 0.969 1.148 vs printed 1.055 0.969 1.148 -> PASS
+Rosman 2026: the assigned percentages stored in the data file (5/25/60/92) are replaced in memory by the band midpoints 15/45/75/95 (decision of 13 December 2026); the gate above ran on the stored values.
+
+[old roster] knots (rule: 10/50/90th percentiles of all frame rows): stroke 0.062/20/90 | mortality 0/25/79.86
+[new roster] knots (rule: 10/50/90th percentiles of all frame rows): stroke 0.124/15/90 | mortality 0/25/75
+[wrote] c08_one_stage_vs_two_stage.csv
+
+One-stage (verification/feasibility) vs two-stage REML on the same covariances:
+  roster_set          endpoint                         covariance onestage_lin_beta onestage_lin_se
+1        old  stroke/TE Pool B reported routes (one route, fixed)        0.00682843      0.00305463
+2        old         mortality reported routes (one route, fixed)        0.00472184      0.00212388
+3        new stroke/TE Pool B+ reported routes (one route, fixed)        0.00862862      0.00380999
+4        new    mortality (M+) reported routes (one route, fixed)        0.00414259      0.00175765
+  onestage_lin_psi onestage_lin_HR_anchor onestage_lin_lo onestage_lin_hi twostage_reml_beta
+1      3.37909e-05                1.04610         1.00557         1.08826         0.00682877
+2      9.54113e-06                1.05530         1.00639         1.10659         0.00472186
+3      7.88497e-05                1.05860         1.00769         1.11208         0.00862884
+4      7.74819e-06                1.04836         1.00798         1.09035         0.00414257
+  twostage_reml_se twostage_reml_tau2 abs_diff_beta identity_within_1e6 rcs_beta_lin rcs_beta_nl
+1       0.00305506        3.38034e-05   3.31055e-07                TRUE    0.0210051  -0.0395990
+2       0.00212414        9.54377e-06   2.13920e-08                TRUE    0.0216710  -0.0497344
+3       0.00381033        7.88677e-05   2.17923e-07                TRUE    0.0229490  -0.0577665
+4       0.00175778        7.74961e-06   2.26532e-08                TRUE    0.0192619  -0.0381609
+  rcs_se_nl p_nonlinear_wald rcs_boundary rcs_starts_ok rcs_optim_convergence_code       knots
+1 0.0278052        0.1544004        FALSE            18                          0 0.062/20/90
+2 0.0466038        0.2858928        FALSE            18                          0  0/25/79.86
+3 0.0332662        0.0824765        FALSE            18                          0 0.124/15/90
+4 0.0418781        0.3621704        FALSE            18                          0     0/25/75
+
+Fixed reading: this is a verification/feasibility record, not the registered model; H5 is not assessed.
+[wrote] c08_dosresmeta_submitted_call.txt
+[control] c08 one-stage vs two-stage           vs b08_one_stage_vs_two_stage.csv     SKIPPED  (archived file not found)
+[wrote] c08_controls.csv
+
+Controls of c08: 0 PASS, 0 DIFF, 1 SKIPPED (controls report; they do not stop the run)
+[wrote] c08_sessionInfo.txt

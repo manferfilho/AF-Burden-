@@ -1,0 +1,16 @@
+Pooled-analysis batch driver -- 2026-12-22 02:16:34 -03 -- R R version 4.5.2 (2025-10-31 ucrt)
+
+c01_reported_cells.R                     OK        17.2 s  
+c02_stratification_by_family.R           OK         7.7 s  
+c03_heterogeneity_table.R                OK         2.5 s  
+c04_mortality_sensitivities.R            OK         1.1 s  
+c05_peigh_jaccep_sensitivity.R           OK         0.9 s  
+c06_subgroup_refits.R                    OK         3.0 s  
+c07_count_based_covariance.R             OK         1.2 s  
+c08_onestage_verification.R              OK        93.6 s  
+c09_coordinate_specification_curve.R     OK        63.6 s  
+c11_goodness_of_fit.R                    OK         0.9 s  
+c12_session_versions.R                   OK        11.3 s  
+c13_tier_root_checks.R                   OK         2.0 s  
+c14_stroke_sens.R                        OK         1.0 s  
+c15_post_hoc_additions.R                 OK         2.6 s  
